@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jane 💖 Be My Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.25), transparent 50%),
+        radial-gradient(circle at bottom left, rgba(255,105,180,0.35), transparent 60%),
+        linear-gradient(135deg, #ff006e, #ff758f, #ffd166);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* floating hearts */
+    .floating {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.4;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0.6;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      border-radius: 32px;
+      padding: 50px 38px;
+      max-width: 460px;
+      text-align: center;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.35);
+      animation: fadeIn 2s ease;
+    }
+
+    .heart {
+      font-size: 4.2rem;
+      margin-bottom: 18px;
+      animation: beat 1.4s infinite;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      font-size: 1.3rem;
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    button {
+      padding: 15px 38px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 45px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff0054, #ff477e);
+      color: white;
+      box-shadow: 0 0 35px rgba(255,0,84,0.7);
+    }
+
+    .yes:hover {
+      transform: scale(1.15);
+    }
+
+    .no {
+      background: transparent;
+      border: 2px solid #fff;
+      color: white;
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      display: none;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating hearts -->
+  <span class="floating" style="left:8%; animation-delay:0s;">❤️</span>
+  <span class="floating" style="left:25%; animation-delay:3s;">💖</span>
+  <span class="floating" style="left:45%; animation-delay:6s;">💕</span>
+  <span class="floating" style="left:65%; animation-delay:1s;">💘</span>
+  <span class="floating" style="left:85%; animation-delay:4s;">❤️</span>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+
+    <h1>Jane</h1>
+
+    <p>
+      Every little moment with you feels softer, warmer, and brighter.
+      I wanna spend this magical day with you.
+      <br><br>
+      Will you be my Valentine?
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💕</button>
+      <button class="no" onmouseover="moveNo()">No 🙈</button>
+    </div>
+
+    <div class="message" id="message">
+      You just made my heart melt 💖  
+      Happy Valentine’s Day, Jane.
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("message").style.display = "block";
+    }
+
+    function moveNo() {
+      const btn = document.querySelector(".no");
+      btn.style.position = "absolute";
+      btn.style.left = Math.random() * 80 + "%";
+      btn.style.top = Math.random() * 80 + "%";
+    }
+  </script>
+
+</body>
+</html>
